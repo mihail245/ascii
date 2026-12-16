@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AKKYPATHO · ASCII</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at 50% 45%, #0e1a24 0%, #05080d 70%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    font-family: 'Courier New', monospace;
+    overflow: hidden;
+  }
+
+  .stage {
+    position: relative;
+    padding: 24px 28px;
+    border-radius: 16px;
+    background: linear-gradient(160deg, rgba(14, 28, 38, 0.72), rgba(4, 8, 12, 0.92));
+    border: 1px solid rgba(47, 212, 192, 0.2);
+    box-shadow:
+      0 0 60px rgba(47, 212, 192, 0.12),
+      0 24px 60px rgba(0, 0, 0, 0.75),
+      inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    animation:
+      stageIn 1s cubic-bezier(0.16, 1, 0.3, 1) both,
+      stageGlow 4s ease-in-out 1s infinite;
+    overflow: hidden;
+    max-width: calc(100vw - 32px);
+  }
+
+  @keyframes stageIn {
+    from { opacity: 0; transform: translateY(24px) scale(0.95); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  @keyframes stageGlow {
+    0%, 100% {
+      box-shadow:
+        0 0 60px rgba(47, 212, 192, 0.12),
+        0 24px 60px rgba(0, 0, 0, 0.75),
+        inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+    50% {
+      box-shadow:
+        0 0 100px rgba(47, 212, 192, 0.3),
+        0 24px 60px rgba(0, 0, 0, 0.75),
+        inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    }
+  }
+
+  pre {
+    margin: 0;
+    font-family: 'Courier New', monospace;
+    font-size: clamp(3.5px, 0.68vw, 8px);
+    line-height: 1em;
+    letter-spacing: 0;
+    white-space: pre;
+    position: relative;
+    z-index: 1;
+    animation: preBreathe 4s ease-in-out infinite;
+  }
+
+  @keyframes preBreathe {
+    0%, 100% { filter: brightness(1); }
+    50%      { filter: brightness(1.15); }
+  }
+
+  pre span {
+    animation: charShimmer 3.5s ease-in-out infinite;
+  }
+
+  @keyframes charShimmer {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.65; }
+  }
+
+  .scan {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 25%;
+    background: linear-gradient(180deg,
+      transparent,
+      rgba(160, 240, 230, 0.2),
+      transparent);
+    pointer-events: none;
+    animation: scanMove 4s linear infinite;
+    mix-blend-mode: screen;
+    z-index: 2;
+  }
+
+  @keyframes scanMove {
+    0%   { transform: translateY(-100%); }
+    100% { transform: translateY(500%); }
+  }
+
+  .crt {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.15) 0px,
+      rgba(0, 0, 0, 0.15) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+    pointer-events: none;
+    z-index: 3;
+    mix-blend-mode: overlay;
+    opacity: 0.45;
+  }
+
+  .vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
+    pointer-events: none;
+    z-index: 4;
+    border-radius: 16px;
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <pre id="art"></pre>
+  <div class="scan"></div>
+  <div class="crt"></div>
+  <div class="vignette"></div>
+</div>
+
+<script>
+const ART = `                                      -=%####%%=
+                         *@@@:      +%%#%#=:-----.
+                        +@  :@*   .%%%%==-:::-----:
+                      %@.+@+:@*   @%%%+===-#%**=+*=-
+                    . =@@@.       -@#+=====*=+=--+=-
+                  ##:@@   %=       #*++=--::::-+%*+-=
+                 @#    %%         .=+*=+=++=-=-+***+:
+                @:.@%              :---*+--==----++==
+              ##    .#.             .*==#*+====----=:
+             .@--@@%:                ==--****##%%%*-
+          .%@*.@@=                   ==---=--+*#**++-
+         .@  @% %#                 +**==--=---++===+--.*-:
+        .# +@@.                 -=.%=*==+--=-+=---=+: :.. ..:-
+         .@%  +%.            =:..: .*==--+-=+===+=: :...:::.........-
+       %@%@#@-          .=...... -#+===+-===*---=++-=.......... .......-.
+     :@.    @%       +:..... ..:=====--*--==*===-==-=+... .. ...: .......:
+    .:-@@@@%%      .:..-. = ..*=-------=--==------------+...:..-... .......
+     :%@@.        -....:.::---------------==--------=##=-=-=..:..:.......:.
+   -@     %#     :..:-:*--==-- :----------==--------=*+--===-=-:*-......-=*
+  -%-@@@%*.      -...:-==*=-------------==----------------=+**+-+-.*.....:--+
+    :@@%*        =:::-=+#+==-------------===-==+#*%%+----==+*%*-..............
+ :#%####:       =-::..:+#*+====*:*:**% # .-*+*  -. +=--=+++*%*-.....   ......:
+ .@@=@#        :......:.:***++*-#*% @%=%* .*::** =*#+***+*##%%-:..**------=-==-
+   .%@*       +-===-=+.:-=%***#:..%=@***%*****%*##%+=**+++*###=*===-=------===.
+      =.     %===-----=+=*%#***+===.=:-. -.:..:-==+++++=+*+*##%++======----=+=:
+            .=--==---==+*%#***+=====---===-----=---=++===+***##@+*+*#=-----=+=.
+           -----=*=++++**#%#++*+============-----=++====++=+###   %*=-----=**+:
+          %=----=******#*: *+++++++============--=++=-+++=+**+    +=----=+++==#
+          +=----==-=+**:  -+=+++++=--========--=+==-=++=-=+**   .+==-----====*-
+         .++----==+=+*    =+=-+++++=======--=-+==-====:-==*+    %+==-----=++*-
+         =++---=====++    -+=--=++====---==-++======--=-=##:    +==-----=+*+-
+         :+=---=+++++.    #+-==--=---=++=-====-==----==+#**    *+-----=+*++
+         .+---=+***%     =#*=-========--===---==---+*******  :=-----=++*%
+         .==---=+.       #****=--===-----=-===--=**=-=*##*+#+=------++:
+         .*=-----=.      #=+*-=+++==++++=---+**+===**+++=---------=%
+         .*==---=-=     ***+=+++=-=+=---+++++-===+==+*==*--------+#
+         =+-+=-=.==*   +*=+*+=----====------=---=+++=-*+===------+
+         .**-#--.---. -*+=+=-+*+++++==+++++=-=+++==++#*--*-++-+-+
+          #=+-#=*     +#*#*====-===-----==+*++==+**+*#++*-=*=#=#`;
+
+const lines = ART.split('\n');
+const H = lines.length;
+const W = Math.max(...lines.map(l => l.length));
+
+// Плотность символов (0 = пусто, 1 = самый тёмный контур)
+const CHAR_D = {
+  ' ': 0, '.': 0.08, ':': 0.18, '-': 0.28,
+  '=': 0.4, '+': 0.5, '*': 0.6, '#': 0.75,
+  '%': 0.88, '@': 1.0
+};
+
+// Палитра, снятая с фотографии
+const PAL = {
+  skinHi:  [224, 168, 120],   // #e0a878
+  skinMid: [200, 136, 82],    // #c98852
+  skinLo:  [168, 107, 61],    // #a86b3d
+  tealHi:  [94, 230, 213],    // #5ee6d5
+  tealMid: [47, 212, 192],    // #2fd4c0
+  tealLo:  [19, 127, 117],    // #137f75
+  creamHi: [232, 226, 208],   // #e8e2d0
+  creamMid:[212, 205, 184],   // #d4cdb8
+  creamLo: [168, 152, 120],
+  outline: [26, 20, 16],      // #1a1410
+};
+
+function mix(a, b, t) {
+  t = Math.max(0, Math.min(1, t));
+  return [
+    Math.round(a[0] + (b[0] - a[0]) * t),
+    Math.round(a[1] + (b[1] - a[1]) * t),
+    Math.round(a[2] + (b[2] - a[2]) * t),
+  ];
+}
+
+// Регион по нормированным координатам
+function getRegion(nx, ny) {
+  // Голова / верх-право
+  if (ny < 0.30 && nx >= 0.28) return 'skin';
+  // Диагональный левый верх (арм / текст)
+  if (nx < 0.28 && ny < 0.55) return 'skin';
+  // Шея
+  if (ny >= 0.28 && ny < 0.36 && nx > 0.38 && nx < 0.62) return 'skin';
+  // Торс (футболка)
+  if (nx >= 0.30 && nx <= 0.70) return 'teal';
+  // Рукава (светлые)
+  if (ny < 0.72) return 'cream';
+  // Предплечья (кожа)
+  return 'skin';
+}
+
+function getColor(x, y, ch) {
+  const nx = x / W;
+  const ny = y / H;
+  const d = CHAR_D[ch] ?? 0.5;
+
+  // Очень плотные символы — тёмный контур
+  if (d > 0.88) return PAL.outline;
+
+  const region = getRegion(nx, ny);
+  let hi, mid, lo;
+
+  if (region === 'skin') {
+    hi = PAL.skinHi; mid = PAL.skinMid; lo = PAL.skinLo;
+  } else if (region === 'teal') {
+    hi = PAL.tealHi; mid = PAL.tealMid; lo = PAL.tealLo;
+  } else if (region === 'cream') {
+    hi = PAL.creamHi; mid = PAL.creamMid; lo = PAL.creamLo;
+  } else {
+    hi = mid = lo = [255, 255, 255];
+  }
+
+  if (d < 0.5) return mix(hi, mid, d / 0.5);
+  return mix(mid, lo, (d - 0.5) / 0.38);
+}
+
+// Сборка HTML со спанами
+let html = '';
+for (let y = 0; y < H; y++) {
+  const line = lines[y];
+  for (let x = 0; x < W; x++) {
+    const ch = line[x] || ' ';
+    if (ch === ' ') {
+      html += ' ';
+    } else {
+      const [r, g, b] = getColor(x, y, ch);
+      const delay = -(Math.random() * 3.5).toFixed(2);
+      html += `<span style="color:rgb(${r},${g},${b});animation-delay:${delay}s">${ch}</span>`;
+    }
+  }
+  html += '\n';
+}
+
+document.getElementById('art').innerHTML = html;
+</script>
+</body>
+</html>
